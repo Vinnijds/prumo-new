@@ -28,15 +28,15 @@
         @endif
 
         <!-- Tabs -->
-        <div class="px-6 mb-6 {{ ($business ?? null) ? 'pt-8' : '' }}">
-            <div class="bg-gray-100 p-1 rounded-xl flex gap-1">
+        <div class="px-6 mb-6 {{ ($business ?? null) ? 'pt-7' : '' }}">
+            <div class="bg-gray-100 p-1.5 rounded-full flex gap-1 border border-gray-200/70">
                 {{-- Cada aba é uma página: cliente e profissional têm sessões separadas (dá para ficar logado nos dois) --}}
                 <a href="{{ route('app.login') }}" @if (($tab ?? 'customer') === 'customer') aria-current="page" @endif
-                   class="flex-1 py-2 rounded-lg text-sm font-bold text-center transition-all {{ ($tab ?? 'customer') === 'customer' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-700' }}">
+                   class="flex-1 py-2.5 rounded-full text-sm font-bold text-center transition-all {{ ($tab ?? 'customer') === 'customer' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-700' }}">
                     Sou Cliente
                 </a>
                 <a href="{{ route('app.professional.login.page') }}" @if (($tab ?? 'customer') === 'professional') aria-current="page" @endif
-                   class="flex-1 py-2 rounded-lg text-sm font-bold text-center transition-all {{ ($tab ?? 'customer') === 'professional' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-700' }}">
+                   class="flex-1 py-2.5 rounded-full text-sm font-bold text-center transition-all {{ ($tab ?? 'customer') === 'professional' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-700' }}">
                     Sou Profissional
                 </a>
             </div>
@@ -107,7 +107,7 @@
                 @endif
 
                 <div class="pt-4">
-                    <button type="submit" class="w-full bg-brand text-white font-black tracking-wide py-4 rounded-2xl text-lg active:scale-[0.98] transition-transform">
+                    <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-black tracking-wide py-4 rounded-full text-lg shadow-md active:scale-[0.98] transition">
                         {{ $step === 'pin' ? 'Entrar' : ($step === 'create' ? 'Criar PIN e entrar' : 'Continuar') }}
                     </button>
                 </div>
@@ -117,9 +117,6 @@
         @else
         <!-- Form Profissional (Email/Senha) -->
         <div class="px-6 flex-1">
-            @if (session('success'))
-                <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl mb-4 font-bold text-sm" role="status">{{ session('success') }}</div>
-            @endif
             <form action="{{ route('app.professional.login') }}" method="POST" class="space-y-4">
                 @csrf
                 
@@ -137,12 +134,12 @@
                 </div>
 
                 <div class="pt-4">
-                    <button type="submit" class="w-full bg-brand text-white font-black tracking-wide py-4 rounded-2xl text-lg active:scale-[0.98] transition-transform">
+                    <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-black tracking-wide py-4 rounded-full text-lg shadow-md active:scale-[0.98] transition">
                         Entrar no Painel
                     </button>
                 </div>
             </form>
-            <p class="text-center text-sm text-gray-500 mt-6 pb-10">Ainda não tem acesso? <a href="{{ route('app.professional.apply') }}" class="font-bold text-gray-900 underline">Peça seu cadastro</a></p>
+            <p class="text-center text-sm text-gray-500 mt-6 pb-10">Ainda não tem acesso? <a href="{{ route('app.professional.apply') }}" class="font-bold text-gray-900 underline decoration-brand decoration-2 underline-offset-2">Peça seu cadastro</a></p>
         </div>
         @endif
     </div>

@@ -18,7 +18,7 @@ export default {
                 display: ['"DM Sans Variable"', ...defaultTheme.fontFamily.sans],
             },
             fontWeight: { bold: '650', extrabold: '725', black: '750' },
-            borderRadius: { xl: '0.7rem', '2xl': '1rem', '3xl': '1.15rem' },
+            borderRadius: { xl: '0.85rem', '2xl': '1.2rem', '3xl': '1.5rem' },
             colors: {
                 // Cor de destaque da empresa (Personalização), via variáveis de <x-brand-style>
                 brand: {

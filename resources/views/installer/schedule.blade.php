@@ -54,7 +54,7 @@
                             <button type="button" @click="date = day.date" :disabled="!day.available" :aria-pressed="date === day.date"
                                     :aria-label="day.weekday + ' ' + day.day + ' de ' + day.month + (!day.open ? ', folga' : (day.available ? (day.warning ? ', divide a data com outro serviço' : '') : ', ocupado'))"
                                     class="relative flex-shrink-0 w-16 py-3 rounded-2xl border-2 text-center transition focus-visible:ring-2 focus-visible:ring-brand"
-                                    :class="date === day.date ? 'border-black bg-black text-white' : (day.available ? 'border-gray-100 bg-white text-gray-900' : (day.open ? 'border-dashed border-gray-200 text-gray-400 line-through' : 'border-transparent text-gray-300'))">
+                                    :class="date === day.date ? 'border-brand bg-brand text-white shadow-sm' : (day.available ? 'border-gray-100 bg-white text-gray-900 hover:border-brand/40' : (day.open ? 'border-dashed border-gray-200 text-gray-400 line-through' : 'border-transparent text-gray-300'))">
                                 <span class="block text-xs font-bold" x-text="day.weekday"></span>
                                 <span class="block text-xl font-black font-display leading-tight" x-text="day.day"></span>
                                 <span class="block text-xs font-bold opacity-70" x-text="day.month"></span>
@@ -86,7 +86,7 @@
             @endunless
 
             <button :disabled="!chosen() || sending" @click="sending = true; $el.form.submit()" type="button"
-                    class="w-full py-4 rounded-2xl bg-black text-white font-black text-lg disabled:opacity-40"
+                    class="w-full py-4 rounded-full bg-brand hover:bg-brand-dark text-white font-black text-lg shadow-md disabled:opacity-40 transition"
                     x-text="sending ? 'Salvando…' : @js($visit ? 'Salvar novo dia' : 'Marcar este dia')">{{ $visit ? 'Salvar novo dia' : 'Marcar este dia' }}</button>
         </form>
     </div>

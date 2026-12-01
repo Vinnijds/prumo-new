@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="pv-surface min-h-screen flex items-center justify-center lg:justify-start px-4 py-10 sm:py-16 lg:pl-[12vw]">
-        <main class="w-full max-w-[26rem] bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <main class="w-full max-w-[26.5rem] bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
             <div class="h-2 bg-brand" aria-hidden="true"></div>
 
             <div class="px-6 sm:px-9 pt-8 pb-9">
@@ -52,7 +52,7 @@
                     </label>
 
                     <button type="submit" :disabled="sending"
-                            class="w-full min-h-[48px] rounded-xl bg-brand text-white font-bold hover:bg-brand-dark transition-colors disabled:opacity-70 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900">
+                            class="w-full min-h-[50px] rounded-full bg-brand text-white font-bold shadow-md hover:bg-brand-dark transition disabled:opacity-70 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900">
                         <span x-show="!sending">Entrar</span>
                         <span x-show="sending" x-cloak>Entrando…</span>
                     </button>

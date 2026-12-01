@@ -21,7 +21,7 @@
             @php
                 $professional = auth()->user()->isProfessional();
             @endphp
-            <header class="portal-bar bg-white">
+            <header class="portal-bar">
                 <div class="portal-bar-inner">
                     <x-portal-brand :brand="$brand" :href="route($professional ? 'app.visits.index' : 'app.home')" :area="$professional ? 'Portal do instalador' : 'Portal do cliente'" />
                     @if ($showBottomNav)
@@ -58,17 +58,15 @@
                 </div>
             </header>
         @endauth
+        <x-flash />
         <main @class([
             'portal-main' => auth()->check(),
-            'portal-wide' => request()->routeIs('app.home', 'app.visits.index', 'app.service_requests.index'),
+            'portal-wide' => request()->routeIs('app.home', 'app.visits.index', 'app.service_requests.index', 'app.open_requests.index'),
             'has-nav' => $showBottomNav,
             'auth-wrap' => auth()->guest(),
         ])>
-                @if (session('error'))
-                    {{-- Aviso geral (ex: sessão expirada ao enviar um formulário) --}}
-                    <div class="mx-6 mt-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl font-bold text-sm" role="alert">{{ session('error') }}</div>
-                @endif
                 {{ $slot }}
         </main>
+        <x-confirm-dialog />
     </body>
 </html>

@@ -3,7 +3,7 @@
     @php
         // Mesmo visual dos formulários do app (perfil, agendamento)
         $label = 'block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2';
-        $field = 'w-full px-4 py-3.5 bg-gray-50 border-0 rounded-2xl font-bold text-gray-900 placeholder:text-gray-400 placeholder:font-medium focus:ring-2 focus:ring-black transition';
+        $field = 'w-full px-4 py-3.5 bg-gray-50 border-0 rounded-2xl font-bold text-gray-900 placeholder:text-gray-400 placeholder:font-medium focus:ring-2 focus:ring-brand transition';
     @endphp
 
     <div class="px-6 pt-8 pb-40">
@@ -47,7 +47,7 @@
                 @forelse ($services as $service)
                     <label class="block relative cursor-pointer">
                         <input type="radio" name="service_id" value="{{ $service->id }}" class="peer sr-only" required @checked((int) old('service_id') === $service->id || $services->count() === 1)>
-                        <div class="p-5 pr-12 bg-white border-2 border-gray-100 rounded-2xl transition-all peer-checked:border-brand peer-checked:ring-1 peer-checked:ring-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand">
+                        <div class="p-5 pr-12 bg-white border-2 border-gray-100 rounded-3xl shadow-sm transition-all hover:border-brand/40 peer-checked:border-brand peer-checked:bg-brand-soft/35 peer-checked:ring-1 peer-checked:ring-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand">
                             <h3 class="text-lg font-black text-gray-900">{{ $service->name }}</h3>
                             @if ($service->description)
                                 <p class="text-gray-500 text-sm mt-1">{{ $service->description }}</p>
@@ -113,7 +113,7 @@
                             <template x-for="day in days" :key="day.date">
                                 <button type="button" @click="pickDay(day)" :aria-pressed="isDayOn(day)" :aria-label="day.weekday + ' ' + day.day + ' de ' + day.month"
                                         class="flex-shrink-0 w-16 py-3 rounded-2xl border-2 text-center transition snap-start scroll-ml-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                                        :class="isDayOn(day) ? 'border-black bg-black text-white' : (inRange(day) ? 'border-black bg-gray-100 text-gray-900' : 'border-gray-100 bg-white text-gray-900')">
+                                        :class="isDayOn(day) ? 'border-brand bg-brand text-white shadow-sm' : (inRange(day) ? 'border-brand/50 bg-brand/10 text-gray-900' : 'border-gray-100 bg-white text-gray-900 hover:border-brand/40')">
                                     <span class="block text-xs font-bold" x-text="day.weekday"></span>
                                     <span class="block text-xl font-black font-display leading-tight" x-text="day.day"></span>
                                     <span class="block text-xs font-bold opacity-70" x-text="day.month"></span>
@@ -185,9 +185,9 @@
             <div class="fixed bottom-0 inset-x-0 mx-auto w-full max-w-3xl z-40 px-6 pt-6 pb-5 bg-gradient-to-t from-brand-light via-brand-light to-transparent">
                 <p x-show="hint" x-cloak x-text="hint" class="text-sm font-bold text-red-600 mb-3 bg-brand-light" role="alert"></p>
                 <button type="button" x-show="step < 5" @click="next()"
-                        class="w-full bg-black text-white font-black tracking-wide py-4 rounded-2xl text-lg active:scale-[0.98] transition-transform shadow-xl"
+                        class="w-full bg-brand hover:bg-brand-dark text-white font-black tracking-wide py-4 rounded-full text-lg active:scale-[0.98] transition shadow-xl"
                         x-text="step === 2 && !preferred ? 'Continuar sem data' : 'Continuar'"></button>
-                <button type="submit" x-show="step === 5" x-cloak class="w-full bg-black text-white font-black tracking-wide py-4 rounded-2xl text-lg active:scale-[0.98] transition-transform shadow-xl">Solicitar visita técnica</button>
+                <button type="submit" x-show="step === 5" x-cloak class="w-full bg-brand hover:bg-brand-dark text-white font-black tracking-wide py-4 rounded-full text-lg active:scale-[0.98] transition shadow-xl">Solicitar visita técnica</button>
             </div>
         </form>
     </div>

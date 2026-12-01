@@ -28,18 +28,35 @@
             </div>
         </div>
 
-        @if (session('success'))
-            <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl mb-6 font-bold text-sm">{{ session('success') }}</div>
-        @endif
         @if ($errors->has('cancel'))
-            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl mb-6 font-bold text-sm" role="alert">{{ $errors->first('cancel') }}</div>
+            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl mb-6 font-bold text-sm" role="alert">{{ $errors->first('cancel') }}</div>
         @endif
 
         {{-- Situação e próxima visita --}}
-        <div class="bg-white rounded-3xl p-6 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-gray-100 relative overflow-hidden mb-6">
-            <div class="absolute -right-10 -top-10 w-32 h-32 bg-brand/10 rounded-full mix-blend-multiply opacity-50" aria-hidden="true"></div>
+        @php
+            $stageIndex = match ($customerStatus) {
+                $RS::Pending => 0,
+                $RS::Accepted => 1,
+                $RS::Scheduled => 2,
+                $RS::Completed => 3,
+                default => null,
+            };
+        @endphp
+        <div class="bg-white rounded-3xl p-6 shadow-[0_12px_36px_-14px_rgba(0,0,0,0.1)] border border-gray-100 relative overflow-hidden mb-6">
+            <div class="absolute -right-10 -top-10 w-36 h-36 bg-brand/10 rounded-full mix-blend-multiply opacity-60" aria-hidden="true"></div>
             <div class="relative z-10">
                 <span class="inline-block text-xs font-bold px-3 py-1 rounded-full {{ $customerStatus->badgeClasses() }}">{{ $customerStatus->label() }}</span>
+
+                @if ($stageIndex !== null)
+                    <ol class="grid grid-cols-4 gap-2 mt-5 mb-2" aria-label="Etapas do atendimento">
+                        @foreach (['Enviada', 'Aceita', 'Agendada', 'Concluída'] as $idx => $stageLabel)
+                            <li class="flex flex-col gap-1.5">
+                                <span class="h-1.5 rounded-full transition-colors {{ $idx <= $stageIndex ? 'bg-brand' : 'bg-gray-200' }}" aria-hidden="true"></span>
+                                <span class="text-[11px] font-bold {{ $idx <= $stageIndex ? 'text-gray-900' : 'text-gray-400' }}">{{ $stageLabel }}</span>
+                            </li>
+                        @endforeach
+                    </ol>
+                @endif
 
                 @if ($next)
                     <p class="text-sm font-bold text-brand mt-5 mb-1">{{ $next->kind->label() }} · {{ $next->starts_at->translatedFormat('l') }}</p>
@@ -112,24 +129,24 @@
         </div>
 
         @if ($serviceRequest->cancellableByCustomer())
-            <button type="button" @click="cancelOpen = true" class="w-full py-4 rounded-2xl bg-red-50 text-red-600 font-bold active:scale-[0.98] transition">Cancelar solicitação</button>
+            <button type="button" @click="cancelOpen = true" class="w-full py-4 rounded-full bg-red-50 hover:bg-red-100 text-red-600 font-bold active:scale-[0.98] transition">Cancelar solicitação</button>
 
             {{-- Confirmação (mesmo padrão do cancelamento de agendamento) --}}
-            <div x-show="cancelOpen" x-cloak x-transition.opacity class="fixed inset-0 z-[60] flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="cancel-title" @keydown.escape.window="cancelOpen = false">
-                <div class="absolute inset-0 bg-black/50" @click="cancelOpen = false"></div>
-                <form method="POST" action="{{ route('app.service_requests.cancel', $serviceRequest) }}" class="relative bg-white w-full max-w-md rounded-t-[2rem] sm:rounded-3xl p-6 space-y-4">
+            <div x-show="cancelOpen" x-cloak x-transition.opacity class="fixed inset-0 z-[80] flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="cancel-title" @keydown.escape.window="cancelOpen = false">
+                <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelOpen = false"></div>
+                <form method="POST" action="{{ route('app.service_requests.cancel', $serviceRequest) }}" class="relative bg-white w-full max-w-md rounded-t-[2rem] sm:rounded-3xl p-6 space-y-4 shadow-2xl">
                     @csrf
-                    <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                     </div>
                     <div>
                         <h2 id="cancel-title" class="text-xl font-black text-gray-900">Cancelar solicitação?</h2>
                         <p class="text-sm text-gray-500 mt-1">Visitas já agendadas também serão canceladas.</p>
                     </div>
-                    <textarea name="reason" rows="2" maxlength="500" placeholder="Conte o motivo (opcional)" class="w-full px-4 py-3 bg-gray-50 border-0 rounded-2xl text-sm font-medium focus:ring-2 focus:ring-black" aria-label="Motivo do cancelamento"></textarea>
+                    <textarea name="reason" rows="2" maxlength="500" placeholder="Conte o motivo (opcional)" class="w-full px-4 py-3 bg-gray-50 border-0 rounded-2xl text-sm font-medium focus:ring-2 focus:ring-brand" aria-label="Motivo do cancelamento"></textarea>
                     <div class="flex gap-3">
-                        <button type="button" @click="cancelOpen = false" class="flex-1 py-3.5 rounded-2xl font-bold text-gray-700 bg-gray-100">Voltar</button>
-                        <button type="submit" class="flex-1 py-3.5 rounded-2xl font-bold text-white bg-red-600">Cancelar</button>
+                        <button type="button" @click="cancelOpen = false" class="flex-1 py-3.5 rounded-full font-bold text-gray-700 bg-gray-100 hover:bg-gray-200">Voltar</button>
+                        <button type="submit" class="flex-1 py-3.5 rounded-full font-bold text-white bg-red-600 hover:bg-red-700 shadow-sm">Cancelar</button>
                     </div>
                 </form>
             </div>

@@ -12,16 +12,13 @@
         $pendingInterests = $serviceRequest->interests->where('status', \App\Models\ServiceRequestInterest::PENDING);
     @endphp
 
-    @if (session('warning'))
-        <div class="mb-6 bg-yellow-50 text-yellow-800 rounded-2xl px-5 py-4 text-sm font-bold" role="status">{{ session('warning') }}</div>
-    @endif
     @if ($awaiting)
-        <div class="mb-6 bg-amber-50 text-amber-900 rounded-2xl px-5 py-4 text-sm" role="status">
+        <div class="mb-6 bg-amber-50 border border-amber-200/80 text-amber-900 rounded-3xl px-5 py-4 text-sm" role="status">
             <strong>Conclusão aguardando conferência.</strong> O instalador sinalizou que terminou. Confira as fotos e anotações e confirme em Ações. Até lá o cliente continua vendo o andamento anterior.
         </div>
     @endif
     @if ($errors->hasAny(['action', 'visit']))
-        <div class="mb-6 bg-red-50 text-red-700 rounded-2xl px-5 py-4 text-sm font-bold" role="alert">
+        <div class="mb-6 bg-red-50 border border-red-200/80 text-red-700 rounded-3xl px-5 py-4 text-sm font-bold" role="alert">
             {{ $errors->first('action') ?: $errors->first('visit') }}
         </div>
     @endif
@@ -29,7 +26,7 @@
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div class="xl:col-span-2 space-y-6">
             {{-- Resumo --}}
-            <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <section class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <h2 class="text-xl font-black text-gray-900">{{ $serviceRequest->service->name }}</h2>
@@ -227,18 +224,19 @@
             ])
 
             {{-- Histórico --}}
-            <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <section class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
                 <h2 class="text-lg font-black text-gray-900 mb-4">Histórico</h2>
-                <ol class="space-y-4">
+                <ol class="relative border-l-2 border-gray-100 ml-1.5 space-y-4">
                     @foreach ($serviceRequest->events as $event)
-                        <li class="text-sm">
+                        <li class="text-sm pl-5 relative">
+                            <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full {{ $loop->first ? 'bg-brand ring-4 ring-brand/15' : 'bg-gray-300' }}" aria-hidden="true"></span>
                             <p class="font-bold text-gray-900">{{ $event->label }}</p>
-                            <p class="text-gray-500">{{ $event->created_at->format('d/m/Y H:i') }}{{ $event->actor ? ' · ' . $event->actor->name : '' }}</p>
+                            <p class="text-xs text-gray-500">{{ $event->created_at->format('d/m/Y H:i') }}{{ $event->actor ? ' · ' . $event->actor->name : '' }}</p>
                             @if ($event->type === 'visit_rescheduled' && isset($event->details['from']['starts_at']))
-                                <p class="text-gray-600">De {{ \Carbon\Carbon::parse($event->details['from']['starts_at'])->format('d/m') }} para {{ \Carbon\Carbon::parse($event->details['to']['starts_at'])->format('d/m') }}</p>
+                                <p class="text-gray-600 mt-0.5">De {{ \Carbon\Carbon::parse($event->details['from']['starts_at'])->format('d/m') }} para {{ \Carbon\Carbon::parse($event->details['to']['starts_at'])->format('d/m') }}</p>
                             @endif
                             @if ($event->note)
-                                <p class="text-gray-600">{{ $event->note }}</p>
+                                <p class="text-gray-600 mt-0.5">{{ $event->note }}</p>
                             @endif
                         </li>
                     @endforeach

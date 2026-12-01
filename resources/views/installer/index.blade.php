@@ -4,20 +4,16 @@
             :detail="$past ? 'Consulte o histórico das suas visitas.' : 'Organize os serviços e as visitas da sua agenda.'"
             action="Ver serviços disponíveis" :href="route('app.open_requests.index')" />
 
-        <div class="flex flex-wrap items-center justify-between gap-x-3 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div class="visit-tabs">
-            <a href="{{ route('app.visits.index') }}" class="flex-1 text-center py-2 rounded-xl text-sm font-bold {{ $past ? 'text-gray-500' : 'bg-white shadow-sm text-gray-900' }}" @unless($past) aria-current="page" @endunless>Próximas</a>
-            <a href="{{ route('app.visits.index', ['anteriores' => 1]) }}" class="flex-1 text-center py-2 rounded-xl text-sm font-bold {{ $past ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500' }}" @if($past) aria-current="page" @endif>Anteriores</a>
+            <a href="{{ route('app.visits.index') }}" class="flex-1 text-center py-2 text-sm font-bold {{ $past ? 'text-gray-500 hover:text-gray-900' : 'bg-white shadow-sm text-gray-900' }}" @unless($past) aria-current="page" @endunless>Próximas</a>
+            <a href="{{ route('app.visits.index', ['anteriores' => 1]) }}" class="flex-1 text-center py-2 text-sm font-bold {{ $past ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900' }}" @if($past) aria-current="page" @endif>Anteriores</a>
         </div>
 
         @if ($toSchedule->isNotEmpty())
-            <a href="#to-schedule-title" class="text-sm font-bold text-brand py-3">{{ $toSchedule->count() }} a agendar ↓</a>
+            <a href="#to-schedule-title" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand/15 text-sm font-bold text-brand hover:bg-brand hover:text-white transition">{{ $toSchedule->count() }} a agendar ↓</a>
         @endif
         </div>
-
-        @if (session('success'))
-            <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl mb-4 font-bold text-sm" role="status">{{ session('success') }}</div>
-        @endif
 
         <div @class(['installer-columns' => !$past])>
         <section aria-label="Agenda de visitas">
@@ -35,7 +31,12 @@
                     <div class="visit-summary">
                         <div class="visit-stamp"><strong>{{ $visit->starts_at->format('d') }}</strong><span>{{ rtrim($visit->starts_at->translatedFormat('M'), '.') }}</span></div>
                         <div class="min-w-0">
-                            <span class="inline-block text-xs font-bold px-2 py-1 rounded-full {{ $visit->status->badgeClasses() }}">{{ $visit->status->label() }}</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full {{ $visit->status->badgeClasses() }}">
+                                @if ($visit->status === \App\Enums\VisitStatus::InProgress)
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse" aria-hidden="true"></span>
+                                @endif
+                                {{ $visit->status->label() }}
+                            </span>
                             <p class="font-bold text-gray-900 mt-2">{{ $request->service->name }}</p>
                             @if ($request->service->name !== $visit->kind->label())
                                 <p class="text-xs text-gray-500">{{ $visit->kind->label() }}</p>

@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Identidade visual da empresa (nome e logotipo) nos layouts
         \Illuminate\Support\Facades\View::composer([
-            'layouts.app', 'layouts.guest', 'layouts.client', 'layouts.sidebar',
+            'layouts.app', 'layouts.guest', 'layouts.sidebar',
             'components.client-layout', 'auth.login', 'site.home',
         ], \App\View\Composers\BrandingComposer::class);
     }

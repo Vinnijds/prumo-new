@@ -30,10 +30,10 @@
     @endunless
 
     <div class="dashboard-columns">
-        <section id="agenda-semana" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <section id="agenda-semana" class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-black text-gray-900">Agenda da semana</h2>
-                <a href="{{ route('admin.visits.index', ['de' => $selectedDay->toDateString(), 'ate' => $selectedDay->toDateString()]) }}" class="shrink-0 text-sm font-bold text-brand hover:underline">Agenda</a>
+                <a href="{{ route('admin.visits.index', ['de' => $selectedDay->toDateString(), 'ate' => $selectedDay->toDateString()]) }}" class="shrink-0 px-3 py-1 rounded-full bg-brand/10 text-xs font-bold text-brand hover:bg-brand hover:text-white transition">Agenda</a>
             </div>
             <nav class="week-picker" aria-label="Dia da agenda">
                 @foreach ($days as $day)
@@ -44,37 +44,37 @@
                 @endforeach
             </nav>
             @forelse ($dayVisits as $visit)
-                <a href="{{ route('admin.service_requests.show', $visit->service_request_id) }}" class="flex items-start gap-4 py-3 border-t border-gray-100 first:border-t-0 hover:bg-gray-50 -mx-2 px-2 rounded-xl">
+                <a href="{{ route('admin.service_requests.show', $visit->service_request_id) }}" class="group flex items-start gap-4 py-3.5 border-t border-gray-100 first:border-t-0 hover:bg-gray-50/90 -mx-2.5 px-2.5 rounded-2xl transition">
                     <span class="font-black text-gray-900 tabular-nums w-12 shrink-0">{{ $visit->starts_at->format('d/m') }}</span>
                     <span class="min-w-0 flex-1">
-                        <span class="block font-bold text-gray-900 truncate">{{ $visit->serviceRequest->service->name }} · {{ $visit->serviceRequest->location->city }}</span>
+                        <span class="block font-bold text-gray-900 group-hover:text-brand truncate transition-colors">{{ $visit->serviceRequest->service->name }} · {{ $visit->serviceRequest->location->city }}</span>
                         <span class="block text-sm text-gray-500 truncate">{{ $visit->serviceRequest->customer->name }} · {{ $visit->professional->name }}</span>
                     </span>
-                    <span class="text-xs font-bold px-2 py-1 rounded-full shrink-0 {{ $visit->status->badgeClasses() }}">{{ $visit->status->label() }}</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0 {{ $visit->status->badgeClasses() }}">{{ $visit->status->label() }}</span>
                 </a>
             @empty
-                <p class="text-sm text-gray-500">Nenhuma visita marcada para este dia.</p>
+                <p class="text-sm text-gray-500 rounded-2xl bg-gray-50/80 border border-dashed border-gray-200 px-4 py-5 text-center mt-2">Nenhuma visita marcada para este dia.</p>
             @endforelse
         </section>
 
-        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <section class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-black text-gray-900">Solicitações pendentes</h2>
-                <a href="{{ route('admin.service_requests.index') }}" class="shrink-0 text-sm font-bold text-brand hover:underline">Ver todas</a>
+                <a href="{{ route('admin.service_requests.index') }}" class="shrink-0 px-3 py-1 rounded-full bg-brand/10 text-xs font-bold text-brand hover:bg-brand hover:text-white transition">Ver todas</a>
             </div>
             @forelse ($oldestPending as $item)
-                <a href="{{ route('admin.service_requests.show', $item) }}" class="flex items-start justify-between gap-4 py-3 border-t border-gray-100 first:border-t-0 hover:bg-gray-50 -mx-2 px-2 rounded-xl">
+                <a href="{{ route('admin.service_requests.show', $item) }}" class="group flex items-start justify-between gap-4 py-3.5 border-t border-gray-100 first:border-t-0 hover:bg-gray-50/90 -mx-2.5 px-2.5 rounded-2xl transition">
                     <span class="min-w-0">
-                        <span class="block font-bold text-gray-900 truncate">#{{ $item->id }} · {{ $item->service->name }}</span>
+                        <span class="block font-bold text-gray-900 group-hover:text-brand truncate transition-colors">#{{ $item->id }} · {{ $item->service->name }}</span>
                         <span class="block text-sm text-gray-500 truncate">{{ $item->customer->name }} · {{ $item->location->city }}/{{ $item->location->state }}</span>
                         @if ($item->pending_interests_count)
-                            <span class="inline-block mt-1 text-xs font-bold px-2 py-0.5 rounded-full bg-brand/10 text-brand">{{ $item->pending_interests_count === 1 ? '1 instalador pediu' : $item->pending_interests_count . ' pediram' }}</span>
+                            <span class="inline-block mt-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand/15 text-brand">{{ $item->pending_interests_count === 1 ? '1 instalador pediu' : $item->pending_interests_count . ' pediram' }}</span>
                         @endif
                     </span>
                     <span class="text-xs text-gray-500 shrink-0">{{ $item->created_at->diffForHumans() }}</span>
                 </a>
             @empty
-                <p class="text-sm text-gray-500">Nenhuma solicitação aguardando análise.</p>
+                <p class="text-sm text-gray-500 rounded-2xl bg-gray-50/80 border border-dashed border-gray-200 px-4 py-5 text-center">Nenhuma solicitação aguardando análise.</p>
             @endforelse
         </section>
     </div>

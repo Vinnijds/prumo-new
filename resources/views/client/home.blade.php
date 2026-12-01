@@ -2,11 +2,6 @@
     <div class="portal-home">
         <x-portal-hero :title="'Olá, ' . explode(' ', auth()->user()->name)[0] . '!'"
             detail="Acompanhe suas solicitações e visitas técnicas." action="Solicitar visita técnica" :href="route('app.service_requests.create')" />
-        @foreach (['success' => 'bg-green-50 border-green-200 text-green-700', 'info' => 'bg-brand/10 border-brand/20 text-brand'] as $key => $classes)
-            @if (session($key))
-                <div class="border px-4 py-3 rounded-xl mb-6 font-bold text-sm {{ $classes }}">{{ session($key) }}</div>
-            @endif
-        @endforeach
 
         <div class="home-columns">
             <section>
@@ -39,7 +34,7 @@
                 @if ($requests->isNotEmpty())
                     <div class="flex items-center justify-between mb-3">
                         <h2 class="text-lg font-bold text-gray-900">Em andamento</h2>
-                        <a href="{{ route('app.service_requests.index') }}" class="text-sm font-bold text-brand">Ver todas</a>
+                        <a href="{{ route('app.service_requests.index') }}" class="px-3 py-1 rounded-full bg-brand/10 text-xs font-bold text-brand hover:bg-brand hover:text-white transition">Ver todas</a>
                     </div>
                     <div class="space-y-4">
                         @foreach ($requests as $item)

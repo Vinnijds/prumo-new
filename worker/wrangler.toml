@@ -1,0 +1,47 @@
+# Worker do endereço da empresa (src/index.js) e o despertador (src/keepalive.js).
+# Endereço: https://<nome do ambiente>.noprumo.workers.dev
+#
+# Publicar:             npx wrangler deploy --env dletrica
+# Senha do proxy (1x):  npx wrangler secret put PROXY_SECRET --env dletrica
+# SHOP_SLUG precisa ser igual ao COMPANY_SLUG do sistema; Workers de outras empresas recebem 404.
+#
+# O Worker "cortexa" (barbearia) da época da plataforma não faz mais parte do projeto. Se ainda estiver
+# publicado na Cloudflare, apague-o pelo painel (não é automático).
+
+name = "cortenobre-proxy"
+# Conta Cloudflare (subdomínio noprumo.workers.dev)
+account_id = "da3df256d0534bbea7f3aac5c1bd255a"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+# Empresa de energia solar (cliente)
+[env.dletrica]
+name = "dletrica"
+workers_dev = true
+vars = { ORIGIN = "https://cortenobre.onrender.com", SHOP_SLUG = "dletrica" }
+
+# Ambiente de testes: empresa "solnobre" com dados de exemplo, num serviço e banco próprios (docs/PUBLICACAO.md).
+# O serviço fica num workspace separado do Render (750 horas grátis próprias, sem afetar a Dlétrica).
+[env.solnobre]
+name = "solnobre"
+workers_dev = true
+vars = { ORIGIN = "https://prumo-aj86.onrender.com", SHOP_SLUG = "solnobre" }
+
+# Despertador: acessa o servidor a cada 5 minutos para o Render gratuito não dormir.
+# Publicar: npx wrangler deploy --env despertador
+[env.despertador]
+name = "despertador"
+main = "src/keepalive.js"
+workers_dev = true
+vars = { ORIGIN = "https://cortenobre.onrender.com" }
+triggers = { crons = ["*/5 * * * *"] }
+
+# Despertador do ambiente de testes (workspace separado no Render: não gasta as horas da Dlétrica).
+# Publicar: npx wrangler deploy --env despertador-solnobre
+[env.despertador-solnobre]
+name = "despertador-solnobre"
+main = "src/keepalive.js"
+workers_dev = true
+vars = { ORIGIN = "https://prumo-aj86.onrender.com" }
+triggers = { crons = ["*/5 * * * *"] }

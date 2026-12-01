@@ -320,3 +320,18 @@ html.dark .admin-topbar, html.dark .portal-bar { background: var(--surface-glass
 @media (min-width: 768px) {
     .visit-history { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem 1.25rem; }
 }
+
+/* Tabelas do Admin em modo cartão no celular (sem rolagem horizontal nem duplicação de HTML) */
+@media (max-width: 767px) {
+    table.responsive-table thead { display: none; }
+    table.responsive-table, table.responsive-table tbody { display: block; width: 100%; }
+    table.responsive-table tbody { padding: .85rem; }
+    table.responsive-table tbody > tr { display: block; border: 1px solid var(--edge); border-radius: 1.25rem; padding: .95rem 1rem; margin-bottom: .75rem; background: var(--surface); }
+    table.responsive-table tbody > tr:last-child { margin-bottom: 0; }
+    table.responsive-table tbody > tr:has(> td[colspan]) { border: 0; padding: 0; background: transparent; }
+    table.responsive-table td { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .35rem 0 !important; text-align: right; white-space: normal !important; }
+    table.responsive-table td[data-label]::before { content: attr(data-label); font-size: .72rem; font-weight: 700; color: var(--muted); text-align: left; flex-shrink: 0; }
+    table.responsive-table td[data-primary] { display: block; text-align: left; padding-top: 0 !important; padding-bottom: .7rem !important; margin-bottom: .4rem; border-bottom: 1px solid var(--edge); }
+    table.responsive-table td[data-actions] { justify-content: flex-end; padding-top: .7rem !important; padding-bottom: 0 !important; margin-top: .4rem; border-top: 1px solid var(--edge); }
+    table.responsive-table td[colspan] { display: block; text-align: center; padding: 0 !important; }
+}

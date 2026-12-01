@@ -28,6 +28,11 @@
                 if ($item['route'] === 'admin.settings.index') {
                     $isActive = request()->routeIs('admin.settings.*', 'admin.workdays.*', 'admin.service_areas.*', 'admin.branding.*');
                 }
+                $badge = match ($item['route']) {
+                    'admin.service_requests.index' => $sidebarBadges['requests'] ?? 0,
+                    'admin.professionals.index' => $sidebarBadges['applications'] ?? 0,
+                    default => 0,
+                };
             @endphp
             @if ($loop->first || $item['route'] === 'admin.clientes.index')
                 <p class="nav-group">{{ $loop->first ? 'Operação' : 'Gestão' }}</p>
@@ -37,7 +42,11 @@
                 <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}" />
                 </svg>
-                {{ $item['label'] }}
+                <span class="truncate">{{ $item['label'] }}</span>
+                @if ($badge > 0)
+                    <span class="ml-auto inline-flex items-center justify-center min-w-[1.35rem] h-[1.35rem] px-1.5 rounded-full text-[11px] font-bold tabular-nums {{ $isActive ? 'bg-brand text-white' : 'bg-brand/15 text-brand' }}"
+                          aria-label="{{ $badge }} {{ $badge === 1 ? 'pendente' : 'pendentes' }}">{{ $badge }}</span>
+                @endif
             </a>
         @endforeach
     </nav>

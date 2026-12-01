@@ -9,6 +9,9 @@
 
         <title>{{ $brand->name }}</title>
         <link rel="icon" href="{{ $brand->logoUrl ?? asset('favicon.svg') }}">
+        <link rel="manifest" href="{{ route('manifest') }}">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="{{ $brand->name }}">
 
         <x-brand-style />
 

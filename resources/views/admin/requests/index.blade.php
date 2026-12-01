@@ -35,7 +35,7 @@
 
         <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+                <table class="responsive-table w-full text-left text-sm">
                     <thead class="bg-gray-50 text-xs text-gray-500">
                         <tr>
                             <th class="px-6 py-3.5">Solicitação</th>
@@ -52,7 +52,7 @@
                                 $searchKey = mb_strtolower("#{$item->id} {$item->service->name} {$item->customer->name} {$item->contact_phone} {$item->location->city} {$item->location->district} {$item->description}");
                             @endphp
                             <tr x-show="match(@js($searchKey))" class="hover:bg-gray-50/80 transition-colors">
-                                <td class="px-6 py-4 {{ $item->pendingInterests->isNotEmpty() ? 'shadow-[inset_4px_0_0_rgb(var(--brand-rgb))]' : '' }}">
+                                <td data-primary class="px-6 py-4 {{ $item->pendingInterests->isNotEmpty() ? 'md:shadow-[inset_4px_0_0_rgb(var(--brand-rgb))]' : '' }}">
                                     <span class="font-bold text-gray-900">#{{ $item->id }} · {{ $item->service->name }}</span>
                                     @if ($item->description)
                                         <span class="block text-gray-500 truncate max-w-xs">{{ $item->description }}</span>
@@ -77,22 +77,22 @@
                                         </div>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4">
+                                <td data-label="Cliente" class="px-6 py-4">
                                     <span class="block font-semibold text-gray-900">{{ $item->customer->name }}</span>
                                     <span class="block text-gray-500">{{ \App\Support\Phone::format($item->contact_phone) }}</span>
                                 </td>
-                                <td class="px-6 py-4">
+                                <td data-label="Local" class="px-6 py-4">
                                     <span class="block text-gray-900">{{ $item->location->city }}/{{ $item->location->state }}</span>
                                     <span class="block text-gray-500">{{ $item->location->district }}</span>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-gray-700">
+                                <td data-label="{{ $status === \App\Enums\ServiceRequestStatus::Scheduled ? 'Próxima visita' : 'Recebida em' }}" class="px-6 py-4 whitespace-nowrap text-gray-700">
                                     @if ($next)
                                         {{ $next->period_label }} · {{ $next->professional->name }}
                                     @else
                                         {{ $item->created_at->format('d/m/Y H:i') }}
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 text-right">
+                                <td data-actions class="px-6 py-4 text-right">
                                     <a href="{{ route('admin.service_requests.show', $item) }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand/10 text-brand font-bold hover:bg-brand hover:text-white transition">Abrir</a>
                                 </td>
                             </tr>

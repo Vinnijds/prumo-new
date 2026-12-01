@@ -41,5 +41,8 @@ class AppServiceProvider extends ServiceProvider
             'layouts.app', 'layouts.guest', 'layouts.sidebar',
             'components.client-layout', 'auth.login', 'site.home',
         ], \App\View\Composers\BrandingComposer::class);
+
+        // Badges de pendências no menu lateral do painel
+        \Illuminate\Support\Facades\View::composer('layouts.sidebar', \App\View\Composers\AdminSidebarComposer::class);
     }
 }

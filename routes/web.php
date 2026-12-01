@@ -30,6 +30,9 @@ Route::middleware(['port:admin', 'auth', 'admin'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Manifesto PWA dinâmico (nome, cor e ícone da empresa)
+Route::get('/manifest.webmanifest', \App\Http\Controllers\WebManifestController::class)->name('manifest');
+
 // Logotipos e fotos guardados no banco (online)
 Route::get('/arquivos/{path}', [\App\Http\Controllers\StoredFileController::class, 'show'])
     ->where('path', '.*')->name('stored-file');
